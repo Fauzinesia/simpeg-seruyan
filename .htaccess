@@ -1,0 +1,18 @@
+RewriteEngine On
+RewriteBase /simpeg_seruyan/
+
+# Remove .php extension
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [L,QSA]
+
+# Redirect .php to non-.php
+RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s([^.]+)\.php [NC]
+RewriteRule ^ %1 [R=301,L]
+
+# Security: Block access to specific files
+<FilesMatch "^(koneksi|config)\.php$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
